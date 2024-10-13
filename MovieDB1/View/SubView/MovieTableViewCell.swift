@@ -12,7 +12,7 @@ class MovieTableViewCell: UITableViewCell {
     lazy var posterImageView: UIImageView = {
         let imageView = UIImageView()
         imageView.translatesAutoresizingMaskIntoConstraints = false
-        imageView.contentMode = .scaleToFill
+        imageView.contentMode = .scaleAspectFit
         return imageView
     }()
     
@@ -51,6 +51,7 @@ class MovieTableViewCell: UITableViewCell {
             stackView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor),
             stackView.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -5),
             
+            posterImageView.heightAnchor.constraint(equalToConstant: 440),
             posterImageView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 33),
             posterImageView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -33)
         ])

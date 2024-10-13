@@ -27,11 +27,19 @@ class ViewController: UIViewController {
         return table
     }()
     
-    var movies: [Movie] = Array(repeating: Movie(), count: 10)
+    var movies: [Result] = []
 
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
+        apiRequest()
+    }
+    
+    func apiRequest() {
+        NetworkManager.shared.loadMovie { result in
+            self.movies = result.results
+            self.movieTableView.reloadData()
+        }
     }
 
     func setupUI() {
@@ -61,7 +69,10 @@ extension ViewController: UITableViewDelegate, UITableViewDataSource {
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = movieTableView.dequeueReusableCell(withIdentifier: "cell") as! MovieTableViewCell
         let movie = movies[indexPath.row]
-        cell.posterImageView.image = movie.poster
+        
+        NetworkManager.shared.loadImage(posterPath: movie.posterPath) { image in
+            cell.posterImageView.image = image
+        }
         cell.titleLable.text = movie.title
         return cell
     }
