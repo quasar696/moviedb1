@@ -77,6 +77,13 @@ extension ViewController: UITableViewDelegate, UITableViewDataSource {
         return cell
     }
     
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        let movie = movies[indexPath.row]
+        let vc = MovieDetailViewController()
+        vc.movieID = movie.id
+        navigationController?.pushViewController(vc, animated: true)
+    }
+    
     
 }
 
