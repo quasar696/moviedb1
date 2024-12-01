@@ -43,18 +43,21 @@ class MovieTableViewCell: UITableViewCell {
     
     func setupUi() {
         contentView.addSubview(stackView)
-        stackView.addArrangedSubview(posterImageView)
-        stackView.addArrangedSubview(titleLable)
-        NSLayoutConstraint.activate([
-            stackView.topAnchor.constraint(equalTo: contentView.topAnchor, constant: 5),
-            stackView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor),
-            stackView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor),
-            stackView.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -5),
-            
-            posterImageView.heightAnchor.constraint(equalToConstant: 440),
-            posterImageView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 33),
-            posterImageView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -33)
-        ])
+        [posterImageView, titleLable].forEach {
+            stackView.addArrangedSubview($0)
+        }
+        stackView.snp.makeConstraints {
+            $0.top.equalTo(contentView).offset(5)
+            $0.leading.equalTo(contentView)
+            $0.trailing.equalTo(contentView)
+            $0.bottom.equalTo(contentView).inset(5)
+        }
+
+        posterImageView.snp.makeConstraints {
+            $0.height.equalTo(440)
+            $0.leading.equalTo(contentView).offset(33)
+            $0.trailing.equalTo(contentView).inset(33)
+        }
+
     }
-    
 }

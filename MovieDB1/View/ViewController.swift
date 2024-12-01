@@ -47,16 +47,18 @@ class ViewController: UIViewController {
         [movieDBLabel, movieTableView].forEach {
             view.addSubview($0)
         }
-        NSLayoutConstraint.activate([
-            movieDBLabel.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 10),
-            movieDBLabel.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 41),
-            movieDBLabel.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -41),
-            
-            movieTableView.topAnchor.constraint(equalTo: movieDBLabel.bottomAnchor, constant: 10),
-            movieTableView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
-            movieTableView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor),
-            movieTableView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor)
-        ])
+        movieDBLabel.snp.makeConstraints {
+            $0.top.equalTo(view.safeAreaLayoutGuide).offset(10)
+            $0.leading.equalTo(view.safeAreaLayoutGuide).offset(41)
+            $0.trailing.equalTo(view.safeAreaLayoutGuide).inset(41)
+        }
+
+        movieTableView.snp.makeConstraints {
+            $0.top.equalTo(movieDBLabel.snp.bottom).offset(10)
+            $0.leading.equalTo(view.safeAreaLayoutGuide)
+            $0.trailing.equalTo(view.safeAreaLayoutGuide)
+            $0.bottom.equalTo(view.safeAreaLayoutGuide)
+        }
     }
 
 }
