@@ -1,4 +1,4 @@
-module Pods_MovieDB1 {
+framework module Pods_MovieDB1 {
   umbrella header "Pods-MovieDB1-umbrella.h"
 
   export *

@@ -7,11 +7,11 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		E2C94B3E391E68B64845C0E9 /* libPods-MovieDB1.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 8C9956414ED052B72ADA0956 /* libPods-MovieDB1.a */; };
+		A1078912F9196E2A7E788109 /* Pods_MovieDB1.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F3117435DFD2C5D4F20593CB /* Pods_MovieDB1.framework */; };
 		EF3CF8CE2CBB932C00B54C14 /* NetworkManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF3CF8CD2CBB932C00B54C14 /* NetworkManager.swift */; };
 		EF6CF4AD2CB0E2B60033B3F8 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF6CF4AC2CB0E2B60033B3F8 /* AppDelegate.swift */; };
 		EF6CF4AF2CB0E2B60033B3F8 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF6CF4AE2CB0E2B60033B3F8 /* SceneDelegate.swift */; };
-		EF6CF4B12CB0E2B60033B3F8 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF6CF4B02CB0E2B60033B3F8 /* ViewController.swift */; };
+		EF6CF4B12CB0E2B60033B3F8 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF6CF4B02CB0E2B60033B3F8 /* MainViewController.swift */; };
 		EF6CF4B62CB0E2B70033B3F8 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EF6CF4B52CB0E2B70033B3F8 /* Assets.xcassets */; };
 		EF6CF4B92CB0E2B70033B3F8 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = EF6CF4B72CB0E2B70033B3F8 /* LaunchScreen.storyboard */; };
 		EF6CF4C52CB0F5420033B3F8 /* MovieTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF6CF4C42CB0F5420033B3F8 /* MovieTableViewCell.swift */; };
@@ -25,12 +25,11 @@
 /* Begin PBXFileReference section */
 		49AB9649F59A0E1AC2FE3675 /* Pods-MovieDB1.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MovieDB1.release.xcconfig"; path = "Target Support Files/Pods-MovieDB1/Pods-MovieDB1.release.xcconfig"; sourceTree = "<group>"; };
 		7BBA19D97C79741CA32C1339 /* Pods-MovieDB1.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MovieDB1.debug.xcconfig"; path = "Target Support Files/Pods-MovieDB1/Pods-MovieDB1.debug.xcconfig"; sourceTree = "<group>"; };
-		8C9956414ED052B72ADA0956 /* libPods-MovieDB1.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-MovieDB1.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		EF3CF8CD2CBB932C00B54C14 /* NetworkManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkManager.swift; sourceTree = "<group>"; };
 		EF6CF4A92CB0E2B60033B3F8 /* MovieDB1.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MovieDB1.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		EF6CF4AC2CB0E2B60033B3F8 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		EF6CF4AE2CB0E2B60033B3F8 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
-		EF6CF4B02CB0E2B60033B3F8 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
+		EF6CF4B02CB0E2B60033B3F8 /* MainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewController.swift; sourceTree = "<group>"; };
 		EF6CF4B52CB0E2B70033B3F8 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		EF6CF4B82CB0E2B70033B3F8 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		EF6CF4BA2CB0E2B70033B3F8 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -40,6 +39,7 @@
 		EF8ADB9F2CC669EF004752B8 /* MovieDetail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieDetail.swift; sourceTree = "<group>"; };
 		EFF285FB2CD0FAFB00DFDB3B /* GenreCollectionViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GenreCollectionViewCell.swift; sourceTree = "<group>"; };
 		EFF285FD2CD0FB6000DFDB3B /* ThemeCollectionViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeCollectionViewCell.swift; sourceTree = "<group>"; };
+		F3117435DFD2C5D4F20593CB /* Pods_MovieDB1.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_MovieDB1.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -47,7 +47,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				E2C94B3E391E68B64845C0E9 /* libPods-MovieDB1.a in Frameworks */,
+				A1078912F9196E2A7E788109 /* Pods_MovieDB1.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -66,7 +66,7 @@
 		AAD65D602BF57445089BC49A /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				8C9956414ED052B72ADA0956 /* libPods-MovieDB1.a */,
+				F3117435DFD2C5D4F20593CB /* Pods_MovieDB1.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -92,34 +92,16 @@
 		EF6CF4AB2CB0E2B60033B3F8 /* MovieDB1 */ = {
 			isa = PBXGroup;
 			children = (
-				EF6CF4C22CB0F4C00033B3F8 /* Model */,
-				EF6CF4C12CB0F4B40033B3F8 /* View */,
-				EF6CF4C02CB0F4A70033B3F8 /* Controller */,
+				EFDC62E32CFC74FA00E6C71E /* MainPage */,
+				EFDC62E42CFC75CC00E6C71E /* MovieDetails */,
+				EFDC62E22CFC74C200E6C71E /* NetworkManager */,
+				EFDC62E12CFC749600E6C71E /* Resources */,
 				EF6CF4AC2CB0E2B60033B3F8 /* AppDelegate.swift */,
 				EF6CF4AE2CB0E2B60033B3F8 /* SceneDelegate.swift */,
-				EF6CF4B52CB0E2B70033B3F8 /* Assets.xcassets */,
 				EF6CF4B72CB0E2B70033B3F8 /* LaunchScreen.storyboard */,
 				EF6CF4BA2CB0E2B70033B3F8 /* Info.plist */,
 			);
 			path = MovieDB1;
-			sourceTree = "<group>";
-		};
-		EF6CF4C02CB0F4A70033B3F8 /* Controller */ = {
-			isa = PBXGroup;
-			children = (
-				EF3CF8CD2CBB932C00B54C14 /* NetworkManager.swift */,
-			);
-			path = Controller;
-			sourceTree = "<group>";
-		};
-		EF6CF4C12CB0F4B40033B3F8 /* View */ = {
-			isa = PBXGroup;
-			children = (
-				EF6CF4C32CB0F4E60033B3F8 /* SubView */,
-				EF6CF4B02CB0E2B60033B3F8 /* ViewController.swift */,
-				EF8ADB9D2CC6535C004752B8 /* MovieDetailViewController.swift */,
-			);
-			path = View;
 			sourceTree = "<group>";
 		};
 		EF6CF4C22CB0F4C00033B3F8 /* Model */ = {
@@ -141,6 +123,40 @@
 			path = SubView;
 			sourceTree = "<group>";
 		};
+		EFDC62E12CFC749600E6C71E /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				EF6CF4B52CB0E2B70033B3F8 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		EFDC62E22CFC74C200E6C71E /* NetworkManager */ = {
+			isa = PBXGroup;
+			children = (
+				EF6CF4C22CB0F4C00033B3F8 /* Model */,
+				EF3CF8CD2CBB932C00B54C14 /* NetworkManager.swift */,
+			);
+			path = NetworkManager;
+			sourceTree = "<group>";
+		};
+		EFDC62E32CFC74FA00E6C71E /* MainPage */ = {
+			isa = PBXGroup;
+			children = (
+				EF6CF4C32CB0F4E60033B3F8 /* SubView */,
+				EF6CF4B02CB0E2B60033B3F8 /* MainViewController.swift */,
+			);
+			path = MainPage;
+			sourceTree = "<group>";
+		};
+		EFDC62E42CFC75CC00E6C71E /* MovieDetails */ = {
+			isa = PBXGroup;
+			children = (
+				EF8ADB9D2CC6535C004752B8 /* MovieDetailViewController.swift */,
+			);
+			path = MovieDetails;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -152,6 +168,7 @@
 				EF6CF4A52CB0E2B60033B3F8 /* Sources */,
 				EF6CF4A62CB0E2B60033B3F8 /* Frameworks */,
 				EF6CF4A72CB0E2B60033B3F8 /* Resources */,
+				3FC760219F8177A9D8B018CF /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -208,6 +225,23 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
+		3FC760219F8177A9D8B018CF /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-MovieDB1/Pods-MovieDB1-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-MovieDB1/Pods-MovieDB1-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-MovieDB1/Pods-MovieDB1-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
 		53212853E47443FD158097BC /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -238,7 +272,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				EF3CF8CE2CBB932C00B54C14 /* NetworkManager.swift in Sources */,
-				EF6CF4B12CB0E2B60033B3F8 /* ViewController.swift in Sources */,
+				EF6CF4B12CB0E2B60033B3F8 /* MainViewController.swift in Sources */,
 				EF6CF4AD2CB0E2B60033B3F8 /* AppDelegate.swift in Sources */,
 				EF6CF4C52CB0F5420033B3F8 /* MovieTableViewCell.swift in Sources */,
 				EF8ADB9E2CC6535C004752B8 /* MovieDetailViewController.swift in Sources */,
@@ -392,6 +426,8 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = JHLKFV64C9;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				EXCLUDED_ARCHS = arm64;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = MovieDB1/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -420,6 +456,8 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = JHLKFV64C9;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				EXCLUDED_ARCHS = arm64;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = MovieDB1/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;

@@ -15,7 +15,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "E45F99FEE870B2396EE3DCAC36D78EFE"
-               BuildableName = "libPods-MovieDB1.a"
+               BuildableName = "Pods_MovieDB1.framework"
                BlueprintName = "Pods-MovieDB1"
                ReferencedContainer = "container:Pods.xcodeproj">
             </BuildableReference>
