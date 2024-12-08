@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		A1078912F9196E2A7E788109 /* Pods_MovieDB1.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F3117435DFD2C5D4F20593CB /* Pods_MovieDB1.framework */; };
+		EF20F4402CFE28A30031CA98 /* Genres.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF20F43F2CFE28A30031CA98 /* Genres.swift */; };
 		EF3CF8CE2CBB932C00B54C14 /* NetworkManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF3CF8CD2CBB932C00B54C14 /* NetworkManager.swift */; };
 		EF6CF4AD2CB0E2B60033B3F8 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF6CF4AC2CB0E2B60033B3F8 /* AppDelegate.swift */; };
 		EF6CF4AF2CB0E2B60033B3F8 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF6CF4AE2CB0E2B60033B3F8 /* SceneDelegate.swift */; };
@@ -18,13 +19,14 @@
 		EF6CF4C72CB1A5950033B3F8 /* Movie.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF6CF4C62CB1A5950033B3F8 /* Movie.swift */; };
 		EF8ADB9E2CC6535C004752B8 /* MovieDetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF8ADB9D2CC6535C004752B8 /* MovieDetailViewController.swift */; };
 		EF8ADBA02CC669EF004752B8 /* MovieDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF8ADB9F2CC669EF004752B8 /* MovieDetail.swift */; };
-		EFF285FC2CD0FAFB00DFDB3B /* GenreCollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFF285FB2CD0FAFB00DFDB3B /* GenreCollectionViewCell.swift */; };
+		EFF285FC2CD0FAFB00DFDB3B /* MovieGenresCollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFF285FB2CD0FAFB00DFDB3B /* MovieGenresCollectionViewCell.swift */; };
 		EFF285FE2CD0FB6000DFDB3B /* ThemeCollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFF285FD2CD0FB6000DFDB3B /* ThemeCollectionViewCell.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		49AB9649F59A0E1AC2FE3675 /* Pods-MovieDB1.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MovieDB1.release.xcconfig"; path = "Target Support Files/Pods-MovieDB1/Pods-MovieDB1.release.xcconfig"; sourceTree = "<group>"; };
 		7BBA19D97C79741CA32C1339 /* Pods-MovieDB1.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MovieDB1.debug.xcconfig"; path = "Target Support Files/Pods-MovieDB1/Pods-MovieDB1.debug.xcconfig"; sourceTree = "<group>"; };
+		EF20F43F2CFE28A30031CA98 /* Genres.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Genres.swift; sourceTree = "<group>"; };
 		EF3CF8CD2CBB932C00B54C14 /* NetworkManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkManager.swift; sourceTree = "<group>"; };
 		EF6CF4A92CB0E2B60033B3F8 /* MovieDB1.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MovieDB1.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		EF6CF4AC2CB0E2B60033B3F8 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -37,7 +39,7 @@
 		EF6CF4C62CB1A5950033B3F8 /* Movie.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Movie.swift; sourceTree = "<group>"; };
 		EF8ADB9D2CC6535C004752B8 /* MovieDetailViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieDetailViewController.swift; sourceTree = "<group>"; };
 		EF8ADB9F2CC669EF004752B8 /* MovieDetail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieDetail.swift; sourceTree = "<group>"; };
-		EFF285FB2CD0FAFB00DFDB3B /* GenreCollectionViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GenreCollectionViewCell.swift; sourceTree = "<group>"; };
+		EFF285FB2CD0FAFB00DFDB3B /* MovieGenresCollectionViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieGenresCollectionViewCell.swift; sourceTree = "<group>"; };
 		EFF285FD2CD0FB6000DFDB3B /* ThemeCollectionViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeCollectionViewCell.swift; sourceTree = "<group>"; };
 		F3117435DFD2C5D4F20593CB /* Pods_MovieDB1.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_MovieDB1.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -109,6 +111,7 @@
 			children = (
 				EF6CF4C62CB1A5950033B3F8 /* Movie.swift */,
 				EF8ADB9F2CC669EF004752B8 /* MovieDetail.swift */,
+				EF20F43F2CFE28A30031CA98 /* Genres.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -117,7 +120,7 @@
 			isa = PBXGroup;
 			children = (
 				EF6CF4C42CB0F5420033B3F8 /* MovieTableViewCell.swift */,
-				EFF285FB2CD0FAFB00DFDB3B /* GenreCollectionViewCell.swift */,
+				EFF285FB2CD0FAFB00DFDB3B /* MovieGenresCollectionViewCell.swift */,
 				EFF285FD2CD0FB6000DFDB3B /* ThemeCollectionViewCell.swift */,
 			);
 			path = SubView;
@@ -275,10 +278,11 @@
 				EF6CF4B12CB0E2B60033B3F8 /* MainViewController.swift in Sources */,
 				EF6CF4AD2CB0E2B60033B3F8 /* AppDelegate.swift in Sources */,
 				EF6CF4C52CB0F5420033B3F8 /* MovieTableViewCell.swift in Sources */,
+				EF20F4402CFE28A30031CA98 /* Genres.swift in Sources */,
 				EF8ADB9E2CC6535C004752B8 /* MovieDetailViewController.swift in Sources */,
 				EF6CF4AF2CB0E2B60033B3F8 /* SceneDelegate.swift in Sources */,
 				EF6CF4C72CB1A5950033B3F8 /* Movie.swift in Sources */,
-				EFF285FC2CD0FAFB00DFDB3B /* GenreCollectionViewCell.swift in Sources */,
+				EFF285FC2CD0FAFB00DFDB3B /* MovieGenresCollectionViewCell.swift in Sources */,
 				EFF285FE2CD0FB6000DFDB3B /* ThemeCollectionViewCell.swift in Sources */,
 				EF8ADBA02CC669EF004752B8 /* MovieDetail.swift in Sources */,
 			);
@@ -336,6 +340,7 @@
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				EXCLUDED_ARCHS = arm64;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -399,6 +404,7 @@
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				EXCLUDED_ARCHS = arm64;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;

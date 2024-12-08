@@ -7,6 +7,7 @@ target 'MovieDB1' do
   pod 'SnapKit'
   pod 'Alamofire'
   pod 'Kingfisher'
+  pod 'Moya'
 
 end
 

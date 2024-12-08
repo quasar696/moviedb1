@@ -6,17 +6,18 @@
 //
 
 import UIKit
+import Kingfisher
 
 class MovieTableViewCell: UITableViewCell {
 
-    lazy var posterImageView: UIImageView = {
+    lazy var imageMovie: UIImageView = {
         let imageView = UIImageView()
         imageView.layer.masksToBounds = true
         imageView.layer.cornerRadius = 15
         return imageView
     }()
     
-    lazy var titleLable: UILabel = {
+    lazy var labelMovie: UILabel = {
         let label = UILabel()
         label.numberOfLines = 0
         label.textAlignment = .center
@@ -40,12 +41,19 @@ class MovieTableViewCell: UITableViewCell {
         fatalError("init(coder:) has not been implemented")
     }
     
+    func configure(with title: String, and imagePath: String) {
+        labelMovie.text = title
+        let urlString = "https://image.tmdb.org/t/p/w500" + imagePath
+        let url = URL(string: urlString)!
+        imageMovie.kf.setImage(with: url)
+    }
+    
     func setupUi() {
         selectionStyle = .none
         backgroundColor = .clear
         
         contentView.addSubview(stackView)
-        [posterImageView, titleLable].forEach {
+        [imageMovie, labelMovie].forEach {
             stackView.addArrangedSubview($0)
         }
         stackView.snp.makeConstraints {
@@ -55,7 +63,7 @@ class MovieTableViewCell: UITableViewCell {
             $0.bottom.equalTo(contentView).inset(5)
         }
 
-        posterImageView.snp.makeConstraints {
+        imageMovie.snp.makeConstraints {
             $0.height.equalTo(440)
             $0.leading.equalTo(contentView).offset(33)
             $0.trailing.equalTo(contentView).inset(33)

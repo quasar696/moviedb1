@@ -7,6 +7,7 @@
 
 import UIKit
 import SnapKit
+import Kingfisher
 
 class MovieDetailViewController: UIViewController {
     
@@ -26,7 +27,7 @@ class MovieDetailViewController: UIViewController {
         return view
     }()
     
-    private lazy var posterImageView: UIImageView = {
+    private lazy var imageMovie: UIImageView = {
         let image = UIImageView()
         image.contentMode = .scaleAspectFit
         return image
@@ -58,7 +59,7 @@ class MovieDetailViewController: UIViewController {
         collectionView.delegate = self
         collectionView.backgroundColor = .white
         collectionView.showsHorizontalScrollIndicator = false
-        collectionView.register(GenreCollectionViewCell.self, forCellWithReuseIdentifier: GenreCollectionViewCell.identifier)
+        collectionView.register(MovieGenresCollectionViewCell.self, forCellWithReuseIdentifier: MovieGenresCollectionViewCell.identifier)
         return collectionView
     }()
     
@@ -114,23 +115,27 @@ class MovieDetailViewController: UIViewController {
 
     private func loadData() {
         guard let movieID else { return }
-        networkManager.loadMovieDetail(movieID: movieID) { result in
-            self.movieDetail = result
-            guard let movieDetail = self.movieDetail else { return }
-            NetworkManager.shared.loadImage(posterPath: movieDetail.posterPath!) { result in
-                self.posterImageView.image = result
-            }
-            self.titleLabel.text = movieDetail.title
+        networkManager.loadMovieDetail(movieID: movieID) { [weak self] result in
+            self?.movieDetail = result
+            
+            guard let movieDetail = self?.movieDetail else { return }
+            guard let posterPath = result.posterPath else { return }
+            
+            let urlString = "https://image.tmdb.org/t/p/w500" + posterPath
+            let url = URL(string: urlString)!
+            self?.imageMovie.kf.setImage(with: url)
+
+            self?.titleLabel.text = movieDetail.title
             if let releaseDate = movieDetail.releaseDate {
-                self.releaseDateLabel.text = "Release date: \(self.extractYear(from: releaseDate))"
+                self?.releaseDateLabel.text = "Release date: \(self?.extractYear(from: releaseDate))"
             } else {
-                self.releaseDateLabel.text = "Release date: N/A"
+                self?.releaseDateLabel.text = "Release date: N/A"
             }
-            self.genres = movieDetail.genres ?? []
-            self.genresCollectionView.reloadData()
-            self.setRatingStar(rating: movieDetail.voteAverage ?? 0)
-            self.voteCountLabel.text = movieDetail.voteCount ?? 0 > 1000 ? "\((movieDetail.voteCount ?? 0)/1000)K" :  "\(movieDetail.voteCount ?? 0)"
-            self.voteLabel.text = "\(String(format: "%.1f", movieDetail.voteAverage ?? 0))/10"
+            self?.genres = movieDetail.genres ?? []
+            self?.genresCollectionView.reloadData()
+            self?.setRatingStar(rating: movieDetail.voteAverage ?? 0)
+            self?.voteCountLabel.text = movieDetail.voteCount ?? 0 > 1000 ? "\((movieDetail.voteCount ?? 0)/1000)K" :  "\(movieDetail.voteCount ?? 0)"
+            self?.voteLabel.text = "\(String(format: "%.1f", movieDetail.voteAverage ?? 0))/10"
         }
     }
 
@@ -151,7 +156,7 @@ class MovieDetailViewController: UIViewController {
         scrollView.addSubview(contentView)
 
 
-        [posterImageView, titleLabel, horizontalStackView].forEach {
+        [imageMovie, titleLabel, horizontalStackView].forEach {
             contentView.addSubview($0)
         }
 
@@ -184,14 +189,14 @@ class MovieDetailViewController: UIViewController {
             $0.width.equalTo(scrollView)
         }
         
-        posterImageView.snp.makeConstraints {
+        imageMovie.snp.makeConstraints {
             $0.top.equalToSuperview().offset(10)
             $0.centerX.equalToSuperview()
             $0.height.equalTo(424)
         }
 
         titleLabel.snp.makeConstraints {
-            $0.top.equalTo(posterImageView.snp.bottom).offset(10)
+            $0.top.equalTo(imageMovie.snp.bottom).offset(10)
             $0.leading.trailing.equalToSuperview().inset(16)
         }
 
@@ -233,7 +238,7 @@ extension MovieDetailViewController: UICollectionViewDataSource, UICollectionVie
     }
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
-        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: GenreCollectionViewCell.identifier, for: indexPath) as! GenreCollectionViewCell
+        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: MovieGenresCollectionViewCell.identifier, for: indexPath) as! MovieGenresCollectionViewCell
         cell.configure(with: genres[indexPath.item].name!)
         return cell
     }

@@ -7,6 +7,7 @@
 
 import Foundation
 import UIKit
+import Alamofire
 
 class NetworkManager {
     static var shared = NetworkManager()
@@ -56,36 +57,6 @@ class NetworkManager {
         }
     }
     
-    func loadImage(posterPath: String, complition: @escaping (UIImage) -> ()) {
-        let urlString =  urlImageString + posterPath
-        guard let url = URL(string: urlString) else { return }
-        
-        DispatchQueue.global().async {
-            let task = self.session.dataTask(with: url) { data, response, error in
-                if let error {
-                    print(error)
-                }
-                
-                guard let data else {
-                    print("Error: Did not receive data")
-                    return
-                }
-                
-                guard let response = response as? HTTPURLResponse, (200 ..< 300) ~= response.statusCode else {
-                    print("Error: HTTP request failed")
-                    return
-                }
-                
-                DispatchQueue.main.async {
-                    if let image = UIImage(data: data) {
-                        complition(image)
-                    }
-                }
-            }
-            task.resume()
-        }
-    }
-    
     func loadMovieDetail(movieID: Int, complition: @escaping (MovieDetail) -> ()) {
         urlComponents.path = "/3/movie/\(movieID)"
         guard let url = urlComponents.url else {return}
@@ -114,5 +85,50 @@ class NetworkManager {
             }
             task.resume()
         }
+    }
+    
+    func loadGenres(complition: @escaping ([Genre]) -> ()) {
+        urlComponents.path = "/3/genre/movie/list"
+        guard let requestURL = urlComponents.url else {return}
+        DispatchQueue.global().async {
+            AF.request(requestURL).responseJSON { response in
+                guard let data = response.data  else {
+                    print("Error: Did not receive data")
+                    return
+                }
+                
+                if let genresEntity = try? JSONDecoder().decode(GenresEntity.self, from: data) {
+                    DispatchQueue.main.async {
+                        complition(genresEntity.genres)
+                    }
+                }
+            }
+        }
+        
+//        DispatchQueue.global().async {
+//            let task = self.session.dataTask(with: requestURL) { data, response, error in
+//                if let error {
+//                    print(error)
+//                }
+//                
+//                guard let data else {
+//                    print("Error: Did not receive data")
+//                    return
+//                }
+//                
+//                guard let response = response as? HTTPURLResponse, (200 ..< 300) ~= response.statusCode else {
+//                    print("Error: HTTP request failed")
+//                    return
+//                }
+//                
+//                if let genresEntity = try? JSONDecoder().decode(GenresEntity.self, from: data) {
+//                    DispatchQueue.main.async {
+//                        complition(genresEntity.genres)
+//                    }
+//                }
+//               
+//            }
+//            task.resume()
+//        }
     }
 }
