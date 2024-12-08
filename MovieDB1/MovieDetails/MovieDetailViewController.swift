@@ -13,12 +13,18 @@ class MovieDetailViewController: UIViewController {
     
     var movieID: Int?
     private var movieDetail: MovieDetail?
-    private var genres: [Genre] = []
+    private var genres: [Genre] = [] {
+        didSet {
+            self.genresCollectionView.reloadData()
+        }
+    }
     private var networkManager = NetworkManager.shared
     
     private lazy var scrollView: UIScrollView = {
         let scrollView = UIScrollView()
-        scrollView.alwaysBounceVertical = true
+        scrollView.showsHorizontalScrollIndicator = false
+        scrollView.showsVerticalScrollIndicator = false
+        scrollView.contentInset = .zero
         return scrollView
     }()
     
@@ -52,12 +58,13 @@ class MovieDetailViewController: UIViewController {
     private lazy var genresCollectionView: UICollectionView = {
         let layout = UICollectionViewFlowLayout()
         layout.scrollDirection = .horizontal
-        layout.minimumLineSpacing = 8
+        layout.sectionInset = UIEdgeInsets(top: 8, left: 16, bottom: 0, right: 16)
+        layout.estimatedItemSize = UICollectionViewFlowLayout.automaticSize
         
         let collectionView = UICollectionView(frame: .zero, collectionViewLayout: layout)
         collectionView.dataSource = self
         collectionView.delegate = self
-        collectionView.backgroundColor = .white
+        collectionView.backgroundColor = .clear
         collectionView.showsHorizontalScrollIndicator = false
         collectionView.register(MovieGenresCollectionViewCell.self, forCellWithReuseIdentifier: MovieGenresCollectionViewCell.identifier)
         return collectionView
@@ -106,6 +113,14 @@ class MovieDetailViewController: UIViewController {
         stack.alignment = .center
         return stack
     }()
+    
+    private lazy var overviewLabel: UILabel = {
+        let label = UILabel()
+        label.font = UIFont.systemFont(ofSize: 20)
+        label.textColor = .black
+        label.numberOfLines = 0
+        return label
+    }()
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -127,10 +142,11 @@ class MovieDetailViewController: UIViewController {
 
             self?.titleLabel.text = movieDetail.title
             if let releaseDate = movieDetail.releaseDate {
-                self?.releaseDateLabel.text = "Release date: \(self?.extractYear(from: releaseDate))"
+                self!.releaseDateLabel.text = "Release date: \(self!.extractYear(from: releaseDate))"
             } else {
                 self?.releaseDateLabel.text = "Release date: N/A"
             }
+            self?.overviewLabel.text = movieDetail.overview
             self?.genres = movieDetail.genres ?? []
             self?.genresCollectionView.reloadData()
             self?.setRatingStar(rating: movieDetail.voteAverage ?? 0)
@@ -155,8 +171,7 @@ class MovieDetailViewController: UIViewController {
         view.addSubview(scrollView)
         scrollView.addSubview(contentView)
 
-
-        [imageMovie, titleLabel, horizontalStackView].forEach {
+        [imageMovie, titleLabel, horizontalStackView, overviewLabel].forEach {
             contentView.addSubview($0)
         }
 
@@ -165,7 +180,7 @@ class MovieDetailViewController: UIViewController {
 
         genresCollectionView.snp.makeConstraints { make in
             make.edges.equalToSuperview()
-            make.height.equalTo(50)
+            make.height.equalTo(40)
         }
 
         [releaseDateLabel, genresContainer].forEach {
@@ -190,7 +205,7 @@ class MovieDetailViewController: UIViewController {
         }
         
         imageMovie.snp.makeConstraints {
-            $0.top.equalToSuperview().offset(10)
+            $0.top.equalToSuperview()
             $0.centerX.equalToSuperview()
             $0.height.equalTo(424)
         }
@@ -203,7 +218,12 @@ class MovieDetailViewController: UIViewController {
         horizontalStackView.snp.makeConstraints {
             $0.top.equalTo(titleLabel.snp.bottom).offset(10)
             $0.leading.trailing.equalToSuperview().inset(16)
-            $0.bottom.equalToSuperview().inset(-10)
+        }
+        
+        overviewLabel.snp.makeConstraints {
+            $0.top.equalTo(horizontalStackView.snp.bottom).offset(10)
+            $0.leading.trailing.equalToSuperview().inset(16)
+            $0.bottom.equalToSuperview()
         }
     }
 
@@ -240,6 +260,7 @@ extension MovieDetailViewController: UICollectionViewDataSource, UICollectionVie
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell = collectionView.dequeueReusableCell(withReuseIdentifier: MovieGenresCollectionViewCell.identifier, for: indexPath) as! MovieGenresCollectionViewCell
         cell.configure(with: genres[indexPath.item].name!)
+        cell.configureCustomTitle(with: UIFont.systemFont(ofSize: 10))
         return cell
     }
     
