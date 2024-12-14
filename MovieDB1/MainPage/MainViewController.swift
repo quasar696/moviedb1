@@ -6,10 +6,12 @@
 //
 
 import UIKit
+import SnapKit
 
 class MainViewController: UIViewController {
     
     private var networkManager = NetworkManager.shared
+    private var titleLabelYPosition: Constraint!
     private var allMovies: [Result] = []
     
     private var genres: [Genre] = [.init(id: 1, name: "All")] {
@@ -23,10 +25,16 @@ class MainViewController: UIViewController {
         }
     }
     
-    lazy var movieDBLabel: UILabel = {
+    lazy var containerView: UIView = {
+        let view = UIView()
+        return view
+    }()
+    
+    lazy var titleLabel: UILabel = {
         let label = UILabel()
         label.text = "MovieDB"
-        label.font = UIFont.systemFont(ofSize: 36, weight: .bold)
+        label.alpha = 0
+        label.font = UIFont.systemFont(ofSize: 42, weight: .bold)
         label.textAlignment = .center
         return label
     }()
@@ -62,25 +70,63 @@ class MainViewController: UIViewController {
         loadData()
     }
     
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        animate()
+    }
+    
+    func animate() {
+        UIView.animate(withDuration: 0.5, delay: 0.5) {
+            self.titleLabel.alpha = 1
+        } completion: { _ in
+            UIView.animate(withDuration: 0.7, delay: 0.3) {
+                self.titleLabel.transform = CGAffineTransform(scaleX: 0.8, y: 0.8)
+            } completion: { _ in
+                UIView.animate(withDuration: 0.45, delay: 0.45, usingSpringWithDamping: 0.8, initialSpringVelocity: 0.8, options: .curveEaseIn) {
+                    self.invokeAnimatedTitleLabelUp()
+                } completion: { _ in
+                    UIView.animate(withDuration: 0.3, delay: 0.3) {
+                        self.containerView.alpha = 1
+                    }
+                }
+            }
+        }
+    }
+    
+    private func invokeAnimatedTitleLabelUp() {
+        titleLabelYPosition.update(offset: -(view.safeAreaLayoutGuide.layoutFrame.size.height / 2 - 16))
+        view.layoutSubviews()
+    }
+    
     private func setupUI() {
         view.backgroundColor = .white
-        [genresCollectionView, movieDBLabel, movieTableView].forEach {
+        containerView.alpha = 0
+                
+        [titleLabel, containerView].forEach {
             view.addSubview($0)
         }
-        genresCollectionView.snp.makeConstraints {
-            $0.top.equalTo(view.safeAreaLayoutGuide)
-            $0.left.right.equalToSuperview()
-            $0.height.equalTo(50)
+        
+        [genresCollectionView, movieTableView].forEach {
+            containerView.addSubview($0)
         }
         
-        movieDBLabel.snp.makeConstraints {
-            $0.top.equalTo(genresCollectionView.snp.bottom).offset(16)
-            $0.leading.equalTo(view.safeAreaLayoutGuide).offset(41)
-            $0.trailing.equalTo(view.safeAreaLayoutGuide).inset(41)
+        titleLabel.snp.makeConstraints {
+            titleLabelYPosition = $0.centerY.equalToSuperview().constraint
+            $0.centerX.equalToSuperview()
+        }
+        
+        containerView.snp.makeConstraints {
+            $0.top.equalTo(titleLabel.snp.bottom).offset(8)
+            $0.left.right.bottom.equalToSuperview()
+        }
+        
+        genresCollectionView.snp.makeConstraints {
+            $0.top.left.right.equalToSuperview()
+            $0.height.equalTo(50)
         }
 
         movieTableView.snp.makeConstraints {
-            $0.top.equalTo(movieDBLabel.snp.bottom).offset(10)
+            $0.top.equalTo(genresCollectionView.snp.bottom).offset(10)
             $0.leading.equalTo(view.safeAreaLayoutGuide)
             $0.trailing.equalTo(view.safeAreaLayoutGuide)
             $0.bottom.equalTo(view.safeAreaLayoutGuide)

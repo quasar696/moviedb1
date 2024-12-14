@@ -30,7 +30,7 @@ struct Dates: Codable {
 // MARK: - Result
 struct Result: Codable {
     let adult: Bool
-    let backdropPath: String?
+    let backdropPath: String
     let genreIDS: [Int]
     let id: Int
     let originalLanguage: OriginalLanguage
@@ -59,6 +59,6 @@ struct Result: Codable {
 
 enum OriginalLanguage: String, Codable {
     case en = "en"
-    case es = "es"
     case fr = "fr"
+    case hi = "hi"
 }

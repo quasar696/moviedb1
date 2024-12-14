@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		A1078912F9196E2A7E788109 /* Pods_MovieDB1.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F3117435DFD2C5D4F20593CB /* Pods_MovieDB1.framework */; };
+		EF20AFAC2D0D47EE00A10925 /* Video.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF20AFAB2D0D47EE00A10925 /* Video.swift */; };
 		EF20F4402CFE28A30031CA98 /* Genres.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF20F43F2CFE28A30031CA98 /* Genres.swift */; };
 		EF3CF8CE2CBB932C00B54C14 /* NetworkManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF3CF8CD2CBB932C00B54C14 /* NetworkManager.swift */; };
 		EF6CF4AD2CB0E2B60033B3F8 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF6CF4AC2CB0E2B60033B3F8 /* AppDelegate.swift */; };
@@ -26,6 +27,7 @@
 /* Begin PBXFileReference section */
 		49AB9649F59A0E1AC2FE3675 /* Pods-MovieDB1.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MovieDB1.release.xcconfig"; path = "Target Support Files/Pods-MovieDB1/Pods-MovieDB1.release.xcconfig"; sourceTree = "<group>"; };
 		7BBA19D97C79741CA32C1339 /* Pods-MovieDB1.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MovieDB1.debug.xcconfig"; path = "Target Support Files/Pods-MovieDB1/Pods-MovieDB1.debug.xcconfig"; sourceTree = "<group>"; };
+		EF20AFAB2D0D47EE00A10925 /* Video.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Video.swift; sourceTree = "<group>"; };
 		EF20F43F2CFE28A30031CA98 /* Genres.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Genres.swift; sourceTree = "<group>"; };
 		EF3CF8CD2CBB932C00B54C14 /* NetworkManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkManager.swift; sourceTree = "<group>"; };
 		EF6CF4A92CB0E2B60033B3F8 /* MovieDB1.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MovieDB1.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -112,6 +114,7 @@
 				EF6CF4C62CB1A5950033B3F8 /* Movie.swift */,
 				EF8ADB9F2CC669EF004752B8 /* MovieDetail.swift */,
 				EF20F43F2CFE28A30031CA98 /* Genres.swift */,
+				EF20AFAB2D0D47EE00A10925 /* Video.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -275,6 +278,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				EF3CF8CE2CBB932C00B54C14 /* NetworkManager.swift in Sources */,
+				EF20AFAC2D0D47EE00A10925 /* Video.swift in Sources */,
 				EF6CF4B12CB0E2B60033B3F8 /* MainViewController.swift in Sources */,
 				EF6CF4AD2CB0E2B60033B3F8 /* AppDelegate.swift in Sources */,
 				EF6CF4C52CB0F5420033B3F8 /* MovieTableViewCell.swift in Sources */,

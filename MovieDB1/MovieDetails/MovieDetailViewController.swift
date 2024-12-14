@@ -121,6 +121,12 @@ class MovieDetailViewController: UIViewController {
         label.numberOfLines = 0
         return label
     }()
+    
+    private var youtubeImageView: UIImageView = {
+        let imageView = UIImageView()
+        imageView.image = UIImage(named: "youtube")
+        return imageView
+    }()
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -171,7 +177,7 @@ class MovieDetailViewController: UIViewController {
         view.addSubview(scrollView)
         scrollView.addSubview(contentView)
 
-        [imageMovie, titleLabel, horizontalStackView, overviewLabel].forEach {
+        [imageMovie, titleLabel, horizontalStackView, overviewLabel, youtubeImageView].forEach {
             contentView.addSubview($0)
         }
 
@@ -223,7 +229,41 @@ class MovieDetailViewController: UIViewController {
         overviewLabel.snp.makeConstraints {
             $0.top.equalTo(horizontalStackView.snp.bottom).offset(10)
             $0.leading.trailing.equalToSuperview().inset(16)
+        }
+        
+        youtubeImageView.snp.makeConstraints {
+            $0.top.equalTo(overviewLabel.snp.bottom).offset(20)
+            $0.centerX.equalToSuperview()
+            $0.height.equalTo(70)
+            $0.width.equalTo(100)
             $0.bottom.equalToSuperview()
+        }
+        
+        let tapGestureRecognizer = UITapGestureRecognizer(target: self, action: #selector(self.imageTapped))
+        youtubeImageView.addGestureRecognizer(tapGestureRecognizer)
+        youtubeImageView.isUserInteractionEnabled = true
+    }
+    
+    @objc
+    func imageTapped() {
+        networkManager.loadVideos(movieID: movieID!) { videos in
+            
+            let youtubeVideos = videos.filter{ video in
+                if let site = video.site {
+                    site.contains("YouTube")
+                } else {
+                    .init()
+                }
+            }
+            
+            guard let key = youtubeVideos.first?.key else {
+                return
+            }
+            
+            let urlString = "https://www.youtube.com/watch?v=" + key
+            if let url = URL(string: urlString) {
+                UIApplication.shared.open(url)
+            }
         }
     }
 

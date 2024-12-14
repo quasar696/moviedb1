@@ -94,4 +94,34 @@ class NetworkManager {
             }
         }
     }
+    
+    func loadVideos(movieID: Int, complition: @escaping ([Video]) -> ()) {
+        urlComponents.path = "/3/movie/\(movieID)/videos"
+        guard let url = urlComponents.url else {return}
+        
+        DispatchQueue.global().async {
+            let task = self.session.dataTask(with: url) { data, response, error in
+                if let error {
+                    print(error)
+                }
+                
+                guard let data else {
+                    print("Error: Did not receive data")
+                    return
+                }
+                
+                guard let response = response as? HTTPURLResponse, (200 ..< 300) ~= response.statusCode else {
+                    print("Error: HTTP request failed")
+                    return
+                }
+                
+                if let videoDetails = try? JSONDecoder().decode(VideoEntity.self, from: data) {
+                    DispatchQueue.main.async {
+                        complition(videoDetails.results)
+                    }
+                }
+            }
+            task.resume()
+        }
+    }
 }
