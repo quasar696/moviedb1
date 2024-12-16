@@ -66,7 +66,7 @@ class MovieDetailViewController: UIViewController {
         collectionView.delegate = self
         collectionView.backgroundColor = .clear
         collectionView.showsHorizontalScrollIndicator = false
-        collectionView.register(MovieGenresCollectionViewCell.self, forCellWithReuseIdentifier: MovieGenresCollectionViewCell.identifier)
+        collectionView.register(CustomCollectionViewCell.self, forCellWithReuseIdentifier: CustomCollectionViewCell.identifier)
         return collectionView
     }()
     
@@ -298,7 +298,7 @@ extension MovieDetailViewController: UICollectionViewDataSource, UICollectionVie
     }
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
-        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: MovieGenresCollectionViewCell.identifier, for: indexPath) as! MovieGenresCollectionViewCell
+        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: CustomCollectionViewCell.identifier, for: indexPath) as! CustomCollectionViewCell
         cell.configure(with: genres[indexPath.item].name!)
         cell.configureCustomTitle(with: UIFont.systemFont(ofSize: 10))
         return cell

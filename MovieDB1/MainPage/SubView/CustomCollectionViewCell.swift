@@ -1,5 +1,5 @@
 //
-//  GenreCollectionViewCell.swift
+//  CustomCollectionViewCell.swift
 //  MovieDB1
 //
 //  Created by Abilchanov Aibar on 29.10.2024.
@@ -7,7 +7,7 @@
 
 import UIKit
 
-class MovieGenresCollectionViewCell: UICollectionViewCell {
+class CustomCollectionViewCell: UICollectionViewCell {
     
     static let identifier = "GenreCollectionViewCell"
     

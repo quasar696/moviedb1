@@ -26,8 +26,8 @@ class NetworkManager {
         return urlComponents
     }()
     
-    func loadMovie(complition: @escaping (Movie) -> ()) {
-        urlComponents.path = "/3/movie/now_playing"
+    func loadMovie(theme: String, complition: @escaping (Movie) -> ()) {
+        urlComponents.path = "/3/movie/\(theme)"
         guard let requestURL = urlComponents.url else {return}
         
         DispatchQueue.global().async {

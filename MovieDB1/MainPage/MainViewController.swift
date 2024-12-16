@@ -10,9 +10,14 @@ import SnapKit
 
 class MainViewController: UIViewController {
     
+    private enum Constants {
+        static let collectionViewWidth: CGFloat = 150
+    }
+    
     private var networkManager = NetworkManager.shared
     private var titleLabelYPosition: Constraint!
     private var allMovies: [Result] = []
+    private var themes = Themes.allCases
     
     private var genres: [Genre] = [.init(id: 1, name: "All")] {
         didSet {
@@ -25,10 +30,7 @@ class MainViewController: UIViewController {
         }
     }
     
-    lazy var containerView: UIView = {
-        let view = UIView()
-        return view
-    }()
+    lazy var containerView = UIView()
     
     lazy var titleLabel: UILabel = {
         let label = UILabel()
@@ -60,14 +62,30 @@ class MainViewController: UIViewController {
         collectionView.delegate = self
         collectionView.backgroundColor = .clear
         collectionView.showsHorizontalScrollIndicator = false
-        collectionView.register(MovieGenresCollectionViewCell.self, forCellWithReuseIdentifier: MovieGenresCollectionViewCell.identifier)
+        collectionView.register(CustomCollectionViewCell.self, forCellWithReuseIdentifier: CustomCollectionViewCell.identifier)
+        return collectionView
+    }()
+    
+    private lazy var themesCollectionView: UICollectionView = {
+        let layout = UICollectionViewFlowLayout()
+        layout.scrollDirection = .horizontal
+        layout.sectionInset = UIEdgeInsets(top: 8, left: 16, bottom: 0, right: 16)
+        layout.estimatedItemSize = UICollectionViewFlowLayout.automaticSize
+        
+        let collectionView = UICollectionView(frame: .zero, collectionViewLayout: layout)
+        collectionView.dataSource = self
+        collectionView.delegate = self
+        collectionView.backgroundColor = .clear
+        collectionView.showsHorizontalScrollIndicator = false
+        collectionView.register(CustomCollectionViewCell.self, forCellWithReuseIdentifier: CustomCollectionViewCell.identifier)
         return collectionView
     }()
 
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
-        loadData()
+        loadGenres()
+        loadMovies(theme: .nowPlaying)
     }
     
     override func viewDidAppear(_ animated: Bool) {
@@ -106,7 +124,7 @@ class MainViewController: UIViewController {
             view.addSubview($0)
         }
         
-        [genresCollectionView, movieTableView].forEach {
+        [themesCollectionView, genresCollectionView, movieTableView].forEach {
             containerView.addSubview($0)
         }
         
@@ -120,8 +138,14 @@ class MainViewController: UIViewController {
             $0.left.right.bottom.equalToSuperview()
         }
         
-        genresCollectionView.snp.makeConstraints {
+        themesCollectionView.snp.makeConstraints {
             $0.top.left.right.equalToSuperview()
+            $0.height.equalTo(50)
+        }
+        
+        genresCollectionView.snp.makeConstraints {
+            $0.top.equalTo(themesCollectionView.snp.bottom).offset(8)
+            $0.left.right.equalToSuperview()
             $0.height.equalTo(50)
         }
 
@@ -133,15 +157,18 @@ class MainViewController: UIViewController {
         }
     }
     
-    private func loadData() {
-        networkManager.loadMovie { [weak self] result in
-            self?.allMovies = result.results
-            self?.movies = result.results
-        }
+    private func loadGenres() {
         networkManager.loadGenres { [weak self] genres in
             genres.forEach { genre in
                 self?.genres.append(genre)
             }
+        }
+    }
+
+    private func loadMovies(theme: Themes) {
+        networkManager.loadMovie(theme: theme.urlPath) { [weak self] result in
+            self?.allMovies = result.results
+            self?.movies = result.results
         }
     }
     
@@ -184,22 +211,37 @@ extension MainViewController: UITableViewDelegate, UITableViewDataSource {
 extension MainViewController: UICollectionViewDataSource, UICollectionViewDelegateFlowLayout {
     
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        return genres.count
+        if collectionView == self.themesCollectionView {
+            themes.count
+        } else {
+            genres.count
+        }
     }
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
-        let cell = genresCollectionView.dequeueReusableCell(withReuseIdentifier: MovieGenresCollectionViewCell.identifier, for: indexPath) as! MovieGenresCollectionViewCell
-        cell.configure(with: genres[indexPath.row].name!)
-        cell.configureCustomTitle(with: UIFont.systemFont(ofSize: 14))
-        return cell
+        if collectionView == self.themesCollectionView {
+            let cell = themesCollectionView.dequeueReusableCell(withReuseIdentifier: CustomCollectionViewCell.identifier, for: indexPath) as! CustomCollectionViewCell
+            cell.configure(with: themes[indexPath.row].key)
+            cell.configureCustomTitle(with: UIFont.systemFont(ofSize: 14))
+            return cell
+        } else {
+            let cell = genresCollectionView.dequeueReusableCell(withReuseIdentifier: CustomCollectionViewCell.identifier, for: indexPath) as! CustomCollectionViewCell
+            cell.configure(with: genres[indexPath.row].name!)
+            cell.configureCustomTitle(with: UIFont.systemFont(ofSize: 14))
+            return cell
+        }
     }
     
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
-        let genreName = genres[indexPath.item].name
-        return CGSize(width: 150, height: 35)
+        return CGSize(width: Constants.collectionViewWidth, height: 35)
     }
     
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
-        obtainMovieList(with: genres[indexPath.row].id!)
+        if collectionView == self.themesCollectionView {
+            obtainMovieList(with: genres[indexPath.row].id!)
+        } else {
+            obtainMovieList(with: genres[indexPath.row].id!)
+        }
+        
     }
 }
