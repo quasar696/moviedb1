@@ -9,7 +9,7 @@ import UIKit
 import SnapKit
 import Kingfisher
 
-class MovieDetailViewController: UIViewController {
+class MovieDetailViewController: BaseViewController {
     
     var movieID: Int?
     private var movieDetail: MovieDetail?
@@ -135,6 +135,7 @@ class MovieDetailViewController: UIViewController {
     }
 
     private func loadData() {
+        showLoader()
         guard let movieID else { return }
         networkManager.loadMovieDetail(movieID: movieID) { [weak self] result in
             self?.movieDetail = result
@@ -158,6 +159,8 @@ class MovieDetailViewController: UIViewController {
             self?.setRatingStar(rating: movieDetail.voteAverage ?? 0)
             self?.voteCountLabel.text = movieDetail.voteCount ?? 0 > 1000 ? "\((movieDetail.voteCount ?? 0)/1000)K" :  "\(movieDetail.voteCount ?? 0)"
             self?.voteLabel.text = "\(String(format: "%.1f", movieDetail.voteAverage ?? 0))/10"
+            
+//            self?.hideLoader()
         }
     }
 

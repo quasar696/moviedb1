@@ -12,6 +12,11 @@
 		EF20AFAE2D0DB31A00A10925 /* Themes.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF20AFAD2D0DB31A00A10925 /* Themes.swift */; };
 		EF20AFB12D0FF98E00A10925 /* GalleryViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF20AFB02D0FF98E00A10925 /* GalleryViewController.swift */; };
 		EF20AFB32D10013E00A10925 /* ActorImageCollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF20AFB22D10013E00A10925 /* ActorImageCollectionViewCell.swift */; };
+		EF20AFBE2D104C1600A10925 /* snow.json in Resources */ = {isa = PBXBuildFile; fileRef = EF20AFBD2D104C1600A10925 /* snow.json */; };
+		EF20AFC02D104C7200A10925 /* new_year_tree.json in Resources */ = {isa = PBXBuildFile; fileRef = EF20AFBF2D104C7200A10925 /* new_year_tree.json */; };
+		EF20AFC22D104CEF00A10925 /* main_loader.json in Resources */ = {isa = PBXBuildFile; fileRef = EF20AFC12D104CEF00A10925 /* main_loader.json */; };
+		EF20AFC52D104D6500A10925 /* BaseViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF20AFC42D104D6500A10925 /* BaseViewController.swift */; };
+		EF20AFC82D1055FD00A10925 /* LoadingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF20AFC72D1055FD00A10925 /* LoadingView.swift */; };
 		EF20F4402CFE28A30031CA98 /* Genres.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF20F43F2CFE28A30031CA98 /* Genres.swift */; };
 		EF3CF8CE2CBB932C00B54C14 /* NetworkManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF3CF8CD2CBB932C00B54C14 /* NetworkManager.swift */; };
 		EF6CF4AD2CB0E2B60033B3F8 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF6CF4AC2CB0E2B60033B3F8 /* AppDelegate.swift */; };
@@ -34,6 +39,11 @@
 		EF20AFAD2D0DB31A00A10925 /* Themes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Themes.swift; sourceTree = "<group>"; };
 		EF20AFB02D0FF98E00A10925 /* GalleryViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryViewController.swift; sourceTree = "<group>"; };
 		EF20AFB22D10013E00A10925 /* ActorImageCollectionViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActorImageCollectionViewCell.swift; sourceTree = "<group>"; };
+		EF20AFBD2D104C1600A10925 /* snow.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = snow.json; sourceTree = "<group>"; };
+		EF20AFBF2D104C7200A10925 /* new_year_tree.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = new_year_tree.json; sourceTree = "<group>"; };
+		EF20AFC12D104CEF00A10925 /* main_loader.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = main_loader.json; sourceTree = "<group>"; };
+		EF20AFC42D104D6500A10925 /* BaseViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaseViewController.swift; sourceTree = "<group>"; };
+		EF20AFC72D1055FD00A10925 /* LoadingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadingView.swift; sourceTree = "<group>"; };
 		EF20F43F2CFE28A30031CA98 /* Genres.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Genres.swift; sourceTree = "<group>"; };
 		EF3CF8CD2CBB932C00B54C14 /* NetworkManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkManager.swift; sourceTree = "<group>"; };
 		EF6CF4A92CB0E2B60033B3F8 /* MovieDB1.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MovieDB1.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -90,6 +100,32 @@
 			path = Gallery;
 			sourceTree = "<group>";
 		};
+		EF20AFB42D104AE800A10925 /* Animations */ = {
+			isa = PBXGroup;
+			children = (
+				EF20AFC12D104CEF00A10925 /* main_loader.json */,
+				EF20AFBF2D104C7200A10925 /* new_year_tree.json */,
+				EF20AFBD2D104C1600A10925 /* snow.json */,
+			);
+			path = Animations;
+			sourceTree = "<group>";
+		};
+		EF20AFC32D104D2E00A10925 /* Common */ = {
+			isa = PBXGroup;
+			children = (
+				EF20AFC42D104D6500A10925 /* BaseViewController.swift */,
+			);
+			path = Common;
+			sourceTree = "<group>";
+		};
+		EF20AFC62D1055DE00A10925 /* ActivityIndicators */ = {
+			isa = PBXGroup;
+			children = (
+				EF20AFC72D1055FD00A10925 /* LoadingView.swift */,
+			);
+			path = ActivityIndicators;
+			sourceTree = "<group>";
+		};
 		EF6CF4A02CB0E2B60033B3F8 = {
 			isa = PBXGroup;
 			children = (
@@ -111,6 +147,8 @@
 		EF6CF4AB2CB0E2B60033B3F8 /* MovieDB1 */ = {
 			isa = PBXGroup;
 			children = (
+				EF20AFC62D1055DE00A10925 /* ActivityIndicators */,
+				EF20AFC32D104D2E00A10925 /* Common */,
 				EF20AFAF2D0FF95600A10925 /* Gallery */,
 				EFDC62E32CFC74FA00E6C71E /* MainPage */,
 				EFDC62E42CFC75CC00E6C71E /* MovieDetails */,
@@ -148,6 +186,7 @@
 		EFDC62E12CFC749600E6C71E /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				EF20AFB42D104AE800A10925 /* Animations */,
 				EF6CF4B52CB0E2B70033B3F8 /* Assets.xcassets */,
 			);
 			path = Resources;
@@ -241,7 +280,10 @@
 			buildActionMask = 2147483647;
 			files = (
 				EF6CF4B92CB0E2B70033B3F8 /* LaunchScreen.storyboard in Resources */,
+				EF20AFBE2D104C1600A10925 /* snow.json in Resources */,
 				EF6CF4B62CB0E2B70033B3F8 /* Assets.xcassets in Resources */,
+				EF20AFC22D104CEF00A10925 /* main_loader.json in Resources */,
+				EF20AFC02D104C7200A10925 /* new_year_tree.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -298,6 +340,7 @@
 				EF3CF8CE2CBB932C00B54C14 /* NetworkManager.swift in Sources */,
 				EF20AFB12D0FF98E00A10925 /* GalleryViewController.swift in Sources */,
 				EF20AFAC2D0D47EE00A10925 /* Video.swift in Sources */,
+				EF20AFC82D1055FD00A10925 /* LoadingView.swift in Sources */,
 				EF6CF4B12CB0E2B60033B3F8 /* MainViewController.swift in Sources */,
 				EF6CF4AD2CB0E2B60033B3F8 /* AppDelegate.swift in Sources */,
 				EF6CF4C52CB0F5420033B3F8 /* MovieTableViewCell.swift in Sources */,
@@ -307,6 +350,7 @@
 				EF20AFAE2D0DB31A00A10925 /* Themes.swift in Sources */,
 				EF6CF4C72CB1A5950033B3F8 /* Movie.swift in Sources */,
 				EFF285FC2CD0FAFB00DFDB3B /* CustomCollectionViewCell.swift in Sources */,
+				EF20AFC52D104D6500A10925 /* BaseViewController.swift in Sources */,
 				EFF285FE2CD0FB6000DFDB3B /* ThemeCollectionViewCell.swift in Sources */,
 				EF8ADBA02CC669EF004752B8 /* MovieDetail.swift in Sources */,
 			);

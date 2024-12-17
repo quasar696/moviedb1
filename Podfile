@@ -8,6 +8,7 @@ target 'MovieDB1' do
   pod 'Alamofire'
   pod 'Kingfisher'
   pod 'Moya'
+  pod 'lottie-ios'
 
 end
 

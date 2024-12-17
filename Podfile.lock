@@ -1,6 +1,7 @@
 PODS:
   - Alamofire (5.10.2)
   - Kingfisher (8.1.1)
+  - lottie-ios (4.5.0)
   - Moya (15.0.0):
     - Moya/Core (= 15.0.0)
   - Moya/Core (15.0.0):
@@ -10,6 +11,7 @@ PODS:
 DEPENDENCIES:
   - Alamofire
   - Kingfisher
+  - lottie-ios
   - Moya
   - SnapKit
 
@@ -17,15 +19,17 @@ SPEC REPOS:
   trunk:
     - Alamofire
     - Kingfisher
+    - lottie-ios
     - Moya
     - SnapKit
 
 SPEC CHECKSUMS:
   Alamofire: 7193b3b92c74a07f85569e1a6c4f4237291e7496
   Kingfisher: fc2788e497306f97fdef6e4df49f02106cb57788
+  lottie-ios: a881093fab623c467d3bce374367755c272bdd59
   Moya: 138f0573e53411fb3dc17016add0b748dfbd78ee
   SnapKit: d612e99e678a2d3b95bf60b0705ed0a35c03484a
 
-PODFILE CHECKSUM: bb0c30eda8c417fa0e645d0c0a172cca1677d576
+PODFILE CHECKSUM: 893216b313730968df2f6c5a07753d01bd1016d8
 
 COCOAPODS: 1.15.2
