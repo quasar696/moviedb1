@@ -160,7 +160,7 @@ class MovieDetailViewController: BaseViewController {
             self?.voteCountLabel.text = movieDetail.voteCount ?? 0 > 1000 ? "\((movieDetail.voteCount ?? 0)/1000)K" :  "\(movieDetail.voteCount ?? 0)"
             self?.voteLabel.text = "\(String(format: "%.1f", movieDetail.voteAverage ?? 0))/10"
             
-//            self?.hideLoader()
+            self?.hideLoader()
         }
     }
 
