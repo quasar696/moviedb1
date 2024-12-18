@@ -9,7 +9,16 @@ import UIKit
 import Kingfisher
 
 class MovieTableViewCell: UITableViewCell {
+    
+    var didTapFavorite: (() -> Void)?
 
+    lazy var favoriteIconImageView: UIImageView = {
+        let imageView = UIImageView()
+        imageView.contentMode = .scaleAspectFit
+        imageView.image = UIImage(named: "empty_star")
+        return imageView
+    }()
+    
     lazy var imageMovie: UIImageView = {
         let imageView = UIImageView()
         imageView.layer.masksToBounds = true
@@ -48,6 +57,10 @@ class MovieTableViewCell: UITableViewCell {
         imageMovie.kf.setImage(with: url)
     }
     
+    func togleFavoriteImage(with isFavorite: Bool) {
+        favoriteIconImageView.image = isFavorite ? UIImage(named: "full_star") : UIImage(named: "empty_star")
+    }
+    
     func setupUi() {
         selectionStyle = .none
         backgroundColor = .clear
@@ -56,18 +69,36 @@ class MovieTableViewCell: UITableViewCell {
         [imageMovie, labelMovie].forEach {
             stackView.addArrangedSubview($0)
         }
+        
+        imageMovie.addSubview(favoriteIconImageView)
+        
+        imageMovie.snp.makeConstraints {
+            $0.height.equalTo(440)
+            $0.leading.equalTo(contentView).offset(33)
+            $0.trailing.equalTo(contentView).inset(33)
+        }
+        
+        favoriteIconImageView.snp.makeConstraints {
+            $0.top.right.equalToSuperview().inset(16)
+            $0.width.height.equalTo(24)
+        }
+        
         stackView.snp.makeConstraints {
             $0.top.equalTo(contentView).offset(5)
             $0.leading.equalTo(contentView)
             $0.trailing.equalTo(contentView)
             $0.bottom.equalTo(contentView).inset(5)
         }
-
-        imageMovie.snp.makeConstraints {
-            $0.height.equalTo(440)
-            $0.leading.equalTo(contentView).offset(33)
-            $0.trailing.equalTo(contentView).inset(33)
-        }
-
+        
+        let tap = UITapGestureRecognizer(target: self, action: #selector(didTapFavoriteImage))
+        imageMovie.isUserInteractionEnabled = true
+        favoriteIconImageView.isUserInteractionEnabled = true
+        favoriteIconImageView.addGestureRecognizer(tap)
+    }
+    
+    @objc
+    private func didTapFavoriteImage() {
+        didTapFavorite?()
+        
     }
 }

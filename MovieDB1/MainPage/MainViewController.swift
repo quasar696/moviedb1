@@ -7,6 +7,7 @@
 
 import UIKit
 import SnapKit
+import CoreData
 
 class MainViewController: UIViewController {
     
@@ -18,6 +19,7 @@ class MainViewController: UIViewController {
     private var titleLabelYPosition: Constraint!
     private var allMovies: [Result] = []
     private var themes = Themes.allCases
+    private var favoriteMovies: [NSManagedObject] = []
     
     private var genres: [Genre] = [.init(id: 1, name: "All")] {
         didSet {
@@ -86,6 +88,7 @@ class MainViewController: UIViewController {
         setupUI()
         loadGenres()
         loadMovies(theme: .nowPlaying)
+        loadFavoriteMovies()
     }
     
     override func viewDidAppear(_ animated: Bool) {
@@ -164,6 +167,19 @@ class MainViewController: UIViewController {
             }
         }
     }
+    
+    private func loadFavoriteMovies() {
+        guard let appDelegate = UIApplication.shared.delegate as? AppDelegate else { return }
+        let mangedContext = appDelegate.persistentContainer.viewContext
+        
+        let fetchRequest = NSFetchRequest<NSManagedObject>(entityName: "FavoriteMovies")
+        
+        do {
+            favoriteMovies = try mangedContext.fetch(fetchRequest)
+        } catch let error as NSError{
+            print("Could not fech from core data. Error: \(error)")
+        }
+    }
 
     private func loadMovies(theme: Themes) {
         networkManager.loadMovie(theme: theme.urlPath) { [weak self] result in
@@ -182,6 +198,43 @@ class MainViewController: UIViewController {
             movie.genreIDS.contains(genreId)
         }
     }
+    
+    private func saveFavoriteMovie(with movie: Result) {
+        guard let appDelegate = UIApplication.shared.delegate as? AppDelegate else { return }
+        let mangedContext = appDelegate.persistentContainer.viewContext
+        
+        guard let entity = NSEntityDescription.entity(forEntityName: "FavoriteMovies", in: mangedContext) else { return }
+        
+        let favoriteMovie = NSManagedObject(entity: entity, insertInto: mangedContext)
+        favoriteMovie.setValue(movie.id, forKey: "id")
+        favoriteMovie.setValue(movie.title, forKey: "title")
+        favoriteMovie.setValue(movie.posterPath, forKey: "posterPath")
+        
+        do {
+            try mangedContext.save()
+        } catch let error as NSError{
+            print("Could not save to core data. Error: \(error)")
+        }
+    }
+    
+    private func deleteFavoriteMovie(with movie: Result) {
+        guard let appDelegate = UIApplication.shared.delegate as? AppDelegate else { return }
+        let managedContext = appDelegate.persistentContainer.viewContext
+        
+        let fetchRequest = NSFetchRequest<NSManagedObject>(entityName: "FavoriteMovies")
+        fetchRequest.predicate = NSPredicate(format: "id == %@", "\(movie.id)")
+        
+        do {
+            let results = try managedContext.fetch(fetchRequest)
+            if let data = results.first {
+                managedContext.delete(data)
+            }
+            try managedContext.save()
+        } catch let error as NSError {
+            print("Could not delete from Core Data. Error: \(error)")
+        }
+    }
+
 }
 
 extension MainViewController: UITableViewDelegate, UITableViewDataSource {
@@ -192,8 +245,23 @@ extension MainViewController: UITableViewDelegate, UITableViewDataSource {
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = movieTableView.dequeueReusableCell(withIdentifier: "cell") as! MovieTableViewCell
         let movie = movies[indexPath.row]
-        
         cell.configure(with: movie.title, and: movie.posterPath)
+        
+        let isFavoriteMovie = self.favoriteMovies.contains { ($0.value(forKeyPath: "id") as? Int) == movie.id }
+        cell.togleFavoriteImage(with: isFavoriteMovie)
+        
+        cell.didTapFavorite = { [weak self] in
+            guard let self else { return }
+            let isFavoriteMovie = self.favoriteMovies.contains { ($0.value(forKeyPath: "id") as? Int) == movie.id }
+            
+            if isFavoriteMovie {
+                self.deleteFavoriteMovie(with: movie)
+            } else {
+                self.saveFavoriteMovie(with: movie)
+            }
+            self.loadFavoriteMovies()
+            self.movieTableView.reloadData()
+        }
         return cell
     }
     

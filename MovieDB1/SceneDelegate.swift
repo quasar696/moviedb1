@@ -16,11 +16,8 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         
         guard let scene = (scene as? UIWindowScene) else { return }
         window = UIWindow(windowScene: scene)
-        let mainViewController = MainViewController()
-        let movieDetailViewController = MovieDetailViewController()
-        let navigationController = UINavigationController()
-        navigationController.viewControllers = [mainViewController]
-        window?.rootViewController = navigationController
+        let tabBarViewController = MainTabBarViewController()
+        window?.rootViewController = tabBarViewController
         window?.makeKeyAndVisible()
     }
 
